@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">SEE YOUR PROGRESS</p>
+        <h1>Analytics</h1>
+        <p class="muted">See how far you've come.</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total tasks</p>
+        <strong>{{ total }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <p>Tasks completed</p>
+        <strong>{{ completed }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <p>Quizzes taken</p>
+        <strong>{{ results }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <p>Average quiz score</p>
+        <strong>{{ average }}%</strong>
+    </div>
+
+</div>
+
+<section class="panel">
+    <h2>Study time</h2>
+    <p class="muted">
+        {{ sessions }} minutes recorded so far.
+    </p>
+</section>
+
+{% endblock %}

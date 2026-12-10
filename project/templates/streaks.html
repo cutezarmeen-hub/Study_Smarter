@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Study Streaks | StudySmart{% endblock %}
+{% block content %}
+<h1>Your study streaks 🔥</h1>
+<p>Build consistency one day at a time.</p>
+
+<div class="card">
+    <p>Current study streak</p>
+    <div class="stat">{{ streak }} days</div>
+    <p>Complete a task each day to build your streak.</p>
+</div>
+
+<div class="card" style="margin-top:20px;">
+    <h2>Recent days</h2>
+    <div class="grid">
+        {% for day in days %}
+        <div class="card" style="text-align:center;">
+            <strong>{{ day }}</strong>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

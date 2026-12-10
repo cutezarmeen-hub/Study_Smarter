@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">KEEP GOING</p>
+        <h1>{{ page_title }}</h1>
+        <p class="muted">{{ intro }}</p>
+    </div>
+</div>
+
+<section class="panel">
+
+    {% if rows %}
+
+        {% for row in rows %}
+            <div class="task-row">
+                <div class="task-info">
+                    <strong>{{ row.session_date }}</strong>
+                    <small>{{ row.minutes }} minutes</small>
+                </div>
+            </div>
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-state">
+            This section is ready for its next development phase.
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

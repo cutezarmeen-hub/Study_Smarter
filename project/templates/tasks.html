@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}My tasks{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">STAY ON TRACK</p>
+        <h1>My tasks</h1>
+        <p class="muted">Plan your work and complete your goals.</p>
+    </div>
+</div>
+
+<div class="two-column">
+
+    <section class="panel">
+        <h2>Add a task</h2>
+
+        <form method="POST" class="stack-form">
+            <label>
+                Task name
+                <input name="title" placeholder="Revise cell structure" required>
+            </label>
+
+            <label>
+                Subject
+                <select name="subject_id">
+                    <option value="">No subject</option>
+                    {% for s in subjects %}
+                        <option value="{{ s.id }}">{{ s.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label>
+                Due date
+                <input type="date" name="due_date">
+            </label>
+
+            <label>
+                Priority
+                <select name="priority">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                </select>
+            </label>
+
+            <button class="button">Add task</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2>Your task list</h2>
+            <span class="count-pill">{{ tasks|length }} tasks</span>
+        </div>
+
+        {% if tasks %}
+            {% for task in tasks %}
+                <div class="task-row {% if task.completed %}completed{% endif %}">
+
+                    <form method="POST"
+                          action="{{ url_for('complete_task', task_id=task.id) }}">
+                        <button class="check-button" type="submit">
+                            {% if task.completed %}✓{% endif %}
+                        </button>
+                    </form>
+
+                    <div class="task-info">
+                        <strong>{{ task.title }}</strong>
+                        <small>
+                            {{ task.subject_name or 'No subject' }}
+                            · {{ task.due_date or 'No due date' }}
+                        </small>
+                    </div>
+
+                    <span class="priority {{ task.priority|lower }}">
+                        {{ task.priority }}
+                    </span>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_task', task_id=task.id) }}">
+                        <button class="icon-button">×</button>
+                    </form>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">No tasks yet.</div>
+        {% endif %}
+    </section>
+
+</div>
+
+{% endblock %}

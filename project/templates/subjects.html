@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Subjects{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">ORGANISE YOUR LEARNING</p>
+        <h1>Subjects</h1>
+        <p class="muted">Keep your study materials organised.</p>
+    </div>
+</div>
+
+<section class="panel narrow">
+    <h2>Add a subject</h2>
+
+    <form method="POST" class="inline-form">
+        <input name="name" placeholder="Subject name" required>
+        <button class="button">Add subject</button>
+    </form>
+</section>
+
+<div class="subject-grid">
+    {% for s in subjects %}
+        <article class="subject-card">
+            <span class="subject-color" style="background:{{ s.colour }}"></span>
+            <h3>{{ s.name }}</h3>
+            <p class="muted">
+                {{ s.task_count }} tasks · {{ s.card_count }} flashcards
+            </p>
+        </article>
+    {% else %}
+        <div class="empty-state">No subjects yet.</div>
+    {% endfor %}
+</div>
+
+{% endblock %}

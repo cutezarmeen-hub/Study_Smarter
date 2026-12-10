@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">PREFERENCES</p>
+        <h1>Settings</h1>
+        <p class="muted">Manage your StudySmart preferences.</p>
+    </div>
+</div>
+
+<section class="panel narrow">
+
+    <form method="POST" class="stack-form">
+
+        <label>
+            App name
+            <input value="StudySmart" disabled>
+        </label>
+
+        <label>
+            Theme
+            <input value="Orange · Soft and vibrant" disabled>
+        </label>
+
+        <button class="button">Save settings</button>
+
+    </form>
+
+</section>
+
+{% endblock %}

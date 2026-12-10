@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>🏆 Study Challenges</h1>
+    <p>Build consistency by completing your study goals.</p>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h3>Task Challenge</h3>
+        <h2>{{ completed }}/3</h2>
+        <p>Complete three study tasks.</p>
+        <div class="progress">
+            <div class="progress-fill"
+                 <progress class="study-progress"
+          value="{{ percentage }}"
+          max="100"></progress>
+            </div>
+        </div>
+        {% if completed >= 3 %}
+            <p>Challenge completed!</p>
+        {% else %}
+            <p>{{ 3 - completed }} tasks remaining</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>Quiz Challenge</h3>
+        <h2>{{ quiz_count }}/5</h2>
+        <p>Complete five quizzes.</p>
+        <div class="progress">
+            <div class="progress-fill"
+               <progress class="study-progress"
+          value="{{ percentage }}"
+          max="100"></progress>
+            </div>
+        </div>
+        {% if quiz_count >= 5 %}
+            <p>Challenge completed!</p>
+        {% else %}
+            <p>{{ 5 - quiz_count }} quizzes remaining</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
