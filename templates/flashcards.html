@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Flashcards{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">ACTIVE RECALL</p>
+        <h1>Flashcards</h1>
+        <p class="muted">Create cards and practise your knowledge.</p>
+    </div>
+</div>
+
+<div class="two-column">
+
+    <section class="panel">
+        <h2>Create a flashcard</h2>
+
+        <form method="POST" class="stack-form">
+
+            <label>
+                Subject
+                <select name="subject_id">
+                    <option value="">No subject</option>
+                    {% for s in subjects %}
+                        <option value="{{ s.id }}">{{ s.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label>
+                Question / Front
+                <input name="question" placeholder="What is osmosis?" required>
+            </label>
+
+            <label>
+                Answer / Back
+                <textarea name="answer" rows="4" required></textarea>
+            </label>
+
+            <button class="button">Save flashcard</button>
+
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2>Your cards</h2>
+            <span class="count-pill">{{ cards|length }} cards</span>
+        </div>
+
+        {% if cards %}
+            {% for card in cards %}
+                <details class="study-card">
+                    <summary>
+                        {{ card.question }}
+                        <span>Reveal answer +</span>
+                    </summary>
+
+                    <p>{{ card.answer }}</p>
+                    <small>{{ card.subject_name or 'General' }}</small>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_flashcard', card_id=card.id) }}">
+                        <button class="text-button">Delete</button>
+                    </form>
+                </details>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                Your flashcards will appear here.
+            </div>
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}-====\

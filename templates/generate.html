@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Study generator{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">STUDYSMART STUDIO</p>
+        <h1>Study generator ✦</h1>
+        <p class="muted">
+            Turn your learning material into revision resources.
+        </p>
+    </div>
+</div>
+
+<section class="generator-hero">
+
+    <div class="generator-badge">✦ YOUR STUDY SPACE</div>
+
+    <h2>Make studying feel simpler.</h2>
+
+    <p>
+        Choose a topic and prepare your revision material.
+    </p>
+
+    <form method="POST" class="generator-form">
+
+        <label>
+            What are you studying?
+            <input name="topic"
+                   placeholder="e.g. Cell structure, trigonometry..."
+                   required>
+        </label>
+
+        <label>
+            Paste your notes
+            <textarea name="notes"
+                      rows="6"
+                      placeholder="Paste your notes here..."></textarea>
+        </label>
+
+        <label>
+            What would you like to create?
+
+            <select name="format">
+                <option>Flashcards</option>
+                <option>Quiz</option>
+                <option>Summary</option>
+                <option>Practice questions</option>
+                <option>Study plan</option>
+            </select>
+        </label>
+
+        <button class="button">
+            Prepare my study material ✦
+        </button>
+
+    </form>
+
+    <p class="generator-note">
+        The generator interface is ready. Its AI engine
+        will be connected in a separate development phase.
+    </p>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Rewards{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">CELEBRATE YOUR EFFORT</p>
+        <h1>Rewards</h1>
+        <p class="muted">Your progress deserves recognition.</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <span class="stat-icon peach">✓</span>
+        <p>Tasks completed</p>
+        <strong>{{ completed }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon yellow">☆</span>
+        <p>Quizzes completed</p>
+        <strong>{{ results_count }}</strong>
+    </div>
+
+</div>
+
+<section class="panel">
+    <h2>Keep collecting wins!</h2>
+    <p class="muted">
+        Complete tasks and practise with quizzes
+        to build your progress.
+    </p>
+</section>
+
+{% endblock %}

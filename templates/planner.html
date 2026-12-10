@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudySmart | Study Planner</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#FFF8F1;color:#302820}
+.sidebar{position:fixed;width:235px;height:100vh;background:white;padding:28px 18px;border-right:1px solid #F0E7DF;overflow-y:auto}
+.logo{font-size:25px;font-weight:bold;color:#F47B35;margin-bottom:35px}
+nav a{display:block;padding:13px;margin:5px 0;color:#62584F;text-decoration:none;border-radius:9px}
+nav a:hover,nav a.active{background:#FFF0E5;color:#DC682B}
+main{margin-left:235px;padding:35px;max-width:1500px}
+h1{font-size:30px;margin:12px 0}
+.muted{color:#887D73;line-height:1.6}
+.card{background:white;border:1px solid #F0E7DF;border-radius:15px;padding:24px;margin-top:22px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}
+input,select{width:100%;padding:13px;border:1px solid #E9DED4;border-radius:9px;background:#FFFCF9;font-size:14px}
+button{border:0;border-radius:9px;padding:12px 17px;background:#F47B35;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#D96526}
+.add{grid-column:1/-1}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:20px}
+.day{background:#FFFCF9;border:1px solid #F0E7DF;border-radius:12px;padding:13px;min-height:150px}
+.day h3{color:#DC682B;margin-bottom:12px;font-size:14px}
+.session{background:#FFF0E5;border-left:4px solid #F47B35;padding:10px;margin:8px 0;border-radius:7px;font-size:13px;overflow-wrap:anywhere}
+.session small{display:block;color:#887D73;margin-top:5px}
+.remove{background:transparent;color:#C65D24;padding:5px;font-size:12px}
+.empty{text-align:center;padding:25px;color:#887D73}
+@media(max-width:1000px){.days{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){
+.sidebar{width:65px;padding:15px 5px}
+.logo{font-size:12px}
+nav a{font-size:11px;padding:10px 3px;text-align:center}
+main{margin-left:65px;padding:18px 12px}
+form{grid-template-columns:1fr}
+.add{grid-column:auto}
+.days{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo">StudySmart.</div>
+<nav>
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/subjects">📚 Subjects</a>
+<a href="/tasks">✓ Tasks</a>
+<a class="active" href="/planner">📅 Planner</a>
+<a href="/quizzes">📝 Quiz Centre</a>
+<a href="/flashcards">🗂 Flashcards</a>
+<a href="/generate">✨ AI Studio</a>
+<a href="/library">📖 Library</a>
+<a href="/analytics">📊 Analytics</a>
+<a href="/streaks">🔥 Streaks</a>
+<a href="/rewards">🏆 Rewards</a>
+<a href="/challenges">🎯 Challenges</a>
+<a href="/results">📈 Results</a>
+<a href="/settings">⚙️ Settings</a>
+</nav>
+</aside>
+
+<main>
+<p class="muted">PLAN YOUR SUCCESS</p>
+<h1>Study Planner 📅</h1>
+<p class="muted">Organise your study sessions and make every day count.</p>
+
+<section class="card">
+<h2>Add a Study Session</h2>
+<p class="muted">Add sessions to your weekly timetable.</p>
+
+<form id="sessionForm">
+<input id="subject" placeholder="Subject or activity" required maxlength="60">
+
+<select id="day" required>
+<option value="">Choose a day</option>
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+<option>Saturday</option>
+<option>Sunday</option>
+</select>
+
+<input id="start" type="time" required>
+<input id="duration" type="number" min="5" max="600" value="60" placeholder="Duration in minutes" required>
+
+<button class="add" type="submit">+ Add Study Session</button>
+</form>
+</section>
+
+<section class="card">
+<h2>Your Weekly Timetable</h2>
+<p class="muted">Your sessions will appear below.</p>
+<div class="days" id="week"></div>
+</section>
+
+<section class="card">
+<h2>Study Tip 🍊</h2>
+<p class="muted">Try studying in focused blocks with short breaks between sessions. Consistency matters more than cramming.</p>
+</section>
+</main>
+
+<script>
+const days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const week = document.getElementById("week");
+const form = document.getElementById("sessionForm");
+let sessions = [];
+
+try {
+    sessions = JSON.parse(localStorage.getItem("studysmart_planner") || "[]");
+    if (!Array.isArray(sessions)) sessions = [];
+} catch(e) {
+    sessions = [];
+}
+
+function save() {
+    localStorage.setItem("studysmart_planner", JSON.stringify(sessions));
+    render();
+}
+
+function render() {
+    week.innerHTML = "";
+
+    days.forEach(day => {
+        const column = document.createElement("div");
+        column.className = "day";
+
+        const heading = document.createElement("h3");
+        heading.textContent = day;
+        column.appendChild(heading);
+
+        const items = sessions
+            .map((session,index) => ({...session,index}))
+            .filter(session => session.day === day)
+            .sort((a,b) => a.start.localeCompare(b.start));
+
+        if (items.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "muted";
+            empty.textContent = "No sessions";
+            column.appendChild(empty);
+        }
+
+        items.forEach(session => {
+            const card = document.createElement("div");
+            card.className = "session";
+
+            const title = document.createElement("strong");
+            title.textContent = session.subject;
+
+            const time = document.createElement("small");
+            time.textContent = session.start + " · " + session.duration + " minutes";
+
+            const remove = document.createElement("button");
+            remove.className = "remove";
+            remove.textContent = "Remove";
+            remove.type = "button";
+            remove.addEventListener("click", () => {
+                sessions.splice(session.index,1);
+                save();
+            });
+
+            card.append(title,time,remove);
+            column.appendChild(card);
+        });
+
+        week.appendChild(column);
+    });
+}
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    sessions.push({
+        subject: document.getElementById("subject").value.trim(),
+        day: document.getElementById("day").value,
+        start: document.getElementById("start").value,
+        duration: Number(document.getElementById("duration").value)
+    });
+
+    save();
+    form.reset();
+    document.getElementById("duration").value = 60;
+});
+
+render();
+</script>
+</body>
+</html>

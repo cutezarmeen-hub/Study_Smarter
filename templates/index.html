@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header">
+    <h1>Welcome back, {{ user.username }}! ✨</h1>
+    <p>Small steps today, big achievements tomorrow.</p>
+</header>
+<div class="stats-grid">
+    <div class="card"><p>Total tasks</p><h2>{{ total }}</h2></div>
+    <div class="card"><p>Completed tasks</p><h2>{{ completed }}</h2></div>
+    <div class="card"><p>Your points</p><h2>{{ user.points }}</h2></div>
+</div>
+<section class="card">
+    <h2>Recent tasks</h2>
+    {% for task in tasks %}
+        <p>{{ "✓" if task.completed else "○" }} {{ task.title }} — {{ task.subject }}</p>
+    {% else %}
+        <p>No tasks yet. Add your first task!</p>
+    {% endfor %}
+    <a class="button" href="{{ url_for('tasks') }}">View tasks</a>
+</section>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome-row">
+    <div>
+        <p class="eyebrow">YOUR LEARNING SPACE</p>
+        <h1>Welcome back! ✦</h1>
+        <p class="muted">A little progress every day adds up.</p>
+    </div>
+    <a class="button" href="{{ url_for('tasks') }}">+ Add a task</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-icon peach">▤</span>
+        <p>Tasks completed</p>
+        <strong>{{ done_tasks }} / {{ total_tasks }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon green">▦</span>
+        <p>Your subjects</p>
+        <strong>{{ subject_count }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon blue">▣</span>
+        <p>Flashcards</p>
+        <strong>{{ card_count }}</strong>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon yellow">◷</span>
+        <p>Task progress</p>
+        <strong>{{ progress }}%</strong>
+    </div>
+</div>
+
+<div class="content-grid">
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Upcoming tasks</h2>
+                <p class="muted">Your next steps.</p>
+            </div>
+            <a href="{{ url_for('tasks') }}">View all →</a>
+        </div>
+
+        {% if tasks %}
+            <div class="task-list">
+                {% for task in tasks %}
+                    <div class="task-row">
+                        <span class="task-dot"></span>
+                        <div class="task-info">
+                            <strong>{{ task.title }}</strong>
+                            <small>
+                                {{ task.subject_name or 'No subject' }}
+                                · {{ task.due_date or 'No due date' }}
+                            </small>
+                        </div>
+                        <span class="priority {{ task.priority|lower }}">
+                            {{ task.priority }}
+                        </span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                You're all caught up!
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="panel progress-panel">
+        <h2>Your progress</h2>
+        <p class="muted">Completed tasks</p>
+
+        <div class="progress-ring"
+             style="--progress: {{ progress }}%">
+            <div>
+                <strong>{{ progress }}%</strong>
+                <small>complete</small>
+            </div>
+        </div>
+
+        <a class="button button-light full"
+           href="{{ url_for('analytics') }}">
+            See analytics
+        </a>
+    </section>
+
+</div>
+
+<section class="panel quick-panel">
+    <h2>Quick actions</h2>
+    <p class="muted">Jump straight into studying.</p>
+
+    <div class="quick-grid">
+        <a href="{{ url_for('generate') }}">
+            <b>✦</b>
+            <strong>Study generator</strong>
+            <small>Create study material</small>
+        </a>
+
+        <a href="{{ url_for('quizzes') }}">
+            <b>✓</b>
+            <strong>Take a quiz</strong>
+            <small>Test your knowledge</small>
+        </a>
+
+        <a href="{{ url_for('flashcards') }}">
+            <b>▣</b>
+            <strong>Flashcards</strong>
+            <small>Practise recall</small>
+        </a>
+    </div>
+</section>
+
+{% endblock %}

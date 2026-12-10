@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Quiz centre{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">CHECK YOUR UNDERSTANDING</p>
+        <h1>Quiz centre</h1>
+        <p class="muted">Practise and track your results.</p>
+    </div>
+
+    <a class="button button-light" href="{{ url_for('results') }}">
+        View results
+    </a>
+</div>
+
+<div class="quiz-grid">
+    {% for quiz in quizzes %}
+        <article class="panel quiz-card">
+            <span class="stat-icon peach">✓</span>
+            <h2>{{ quiz.title }}</h2>
+
+            <p class="muted">
+                {{ quiz.subject_name or 'General' }}
+                · {{ quiz.question_count }} questions
+            </p>
+
+            <a class="button"
+               href="{{ url_for('take_quiz', quiz_id=quiz.id) }}">
+                Start quiz →
+            </a>
+        </article>
+    {% else %}
+        <div class="empty-state">No quizzes available yet.</div>
+    {% endfor %}
+</div>
+
+{% endblock %}
